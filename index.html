@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <title>NFS: OVERDRIVE ULTRA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span>NFS</span> OVERDRIVE</a>
+    <div class="account-area">
+      <span id="accountLabel">Not signed in</span>
+      <button id="logoutBtn" class="btn small secondary hidden" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LOGIN / REGISTER -->
+    <section id="authView" class="panel auth-panel">
+      <div class="eyebrow">ENTER THE STREETS</div>
+      <h1>YOUR RACE <span>STARTS HERE</span></h1>
+      <p class="muted">Create an account or sign in to save your car and race with friends.</p>
+      <div class="auth-tabs">
+        <button class="tab active" data-auth-tab="login" type="button">LOGIN</button>
+        <button class="tab" data-auth-tab="register" type="button">CREATE ACCOUNT</button>
+      </div>
+      <form id="authForm" class="form-grid">
+        <label>Username <input id="usernameInput" name="username" autocomplete="username" maxlength="20" required placeholder="Your username"></label>
+        <label id="emailLabel" class="hidden">Email <input id="emailInput" name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password <input id="passwordInput" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+        <button id="authSubmit" class="btn primary full" type="submit">LOGIN</button>
+      </form>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="appView" class="hidden">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">WELCOME TO THE GARAGE</div>
+          <h1>CHOOSE YOUR <span>CAR</span></h1>
+          <p class="muted">Pick a car, create a room for 2 to 5 racers, and send the room link to your friends.</p>
+        </div>
+        <div class="stat-card"><span class="muted">YOUR RECORD</span><strong id="record">0 W / 0 L</strong><span class="muted">Coins: <b id="coins">0</b></span></div>
+      </div>
+
+      <div class="layout">
+        <section class="panel">
+          <div class="section-heading"><h2>GARAGE</h2><span class="tag">10 CARS</span></div>
+          <div id="carGrid" class="car-grid"></div>
+          <div class="selected-bar">
+            <div><span class="muted">SELECTED CAR</span><strong id="selectedName">APEX GT-R</strong><span id="selectedStats" class="muted"></span></div>
+            <div class="create-room-controls">
+              <label class="muted tiny" for="maxPlayersSelect">PLAYERS IN ROOM</label>
+              <select id="maxPlayersSelect" class="map-select">
+                <option value="2">2 PLAYERS</option><option value="3">3 PLAYERS</option><option value="4">4 PLAYERS</option><option value="5" selected>5 PLAYERS</option>
+              </select>
+              <label class="muted tiny" for="lapsSelect">LAPS</label>
+              <select id="lapsSelect" class="map-select">
+                <option value="1">1 LAP</option><option value="2">2 LAPS</option><option value="3" selected>3 LAPS</option><option value="5">5 LAPS</option>
+              </select>
+              <button id="createRoomBtn" class="btn primary" type="button">CREATE ROOM</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel">
+            <div class="section-heading"><h2>JOIN A ROOM</h2></div>
+            <form id="joinRoomForm" class="inline-form">
+              <input id="roomCodeInput" maxlength="6" placeholder="ROOM CODE" autocomplete="off" required>
+              <button class="btn primary" type="submit">JOIN</button>
+            </form>
+            <p id="roomMessage" class="message" aria-live="polite"></p>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading"><h2>FRIENDS</h2></div>
+            <form id="friendSearchForm" class="inline-form">
+              <input id="friendSearchInput" maxlength="20" placeholder="SEARCH USERNAME">
+              <button class="btn secondary" type="submit">SEARCH</button>
+            </form>
+            <div id="searchResults" class="stack-list"></div>
+            <h3 class="subheading">FRIEND REQUESTS</h3>
+            <div id="requestsList" class="stack-list"><p class="muted tiny">No requests loaded.</p></div>
+            <h3 class="subheading">YOUR FRIENDS</h3>
+            <div id="friendsList" class="stack-list"><p class="muted tiny">No friends loaded.</p></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading"><h2>INVITATIONS</h2><button id="refreshSocialBtn" class="text-btn" type="button">REFRESH</button></div>
+            <div id="invitesList" class="stack-list"><p class="muted tiny">No invitations loaded.</p></div>
+            <h3 class="subheading">ROOMS YOUR FRIENDS ARE IN</h3>
+            <div id="friendRoomsList" class="stack-list"><p class="muted tiny">No friend rooms loaded.</p></div>
+          </section>
+        </aside>
+      </div>
+
+      <!-- WAITING ROOM -->
+      <section id="roomView" class="panel battle-room hidden">
+        <div class="room-top">
+          <div><div class="eyebrow">NFS OVERDRIVE MULTIPLAYER</div><h1>YOUR <span>ROOM</span></h1></div>
+          <div class="room-clock">PLAYERS <strong id="roomCount">1/5</strong></div>
+        </div>
+        <div class="room-code-line">ROOM CODE <strong id="roomViewCode">------</strong></div>
+        <div style="text-align:center;margin-bottom:6px"><button id="copyRoomBtn" class="btn secondary" type="button">COPY ROOM LINK</button></div>
+        <div id="roomPlayers" class="room-players"></div>
+        <div class="section-heading" style="margin-top:18px"><h2>CHANGE YOUR CAR</h2></div>
+        <div id="roomCarGrid" class="car-grid"></div>
+        <div class="room-actions">
+          <button id="roomBackBtn" class="btn secondary" type="button">LEAVE ROOM</button>
+          <button id="startRaceBtn" class="btn primary" type="button">START RACE</button>
+        </div>
+        <p id="roomNote" class="muted room-note">Waiting for the host to start the race.</p>
+        <p id="roomViewMessage" class="message" style="text-align:center" aria-live="polite"></p>
+      </section>
+      <p id="globalMessage" class="message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>NFS OVERDRIVE ULTRA <span>•</span> BROWSER RACING PROTOTYPE</footer>
+
+  <!-- RACE (full screen) -->
+  <div id="raceView" class="hidden">
+    <div id="raceMount"></div>
+    <div id="raceHud">
+      <div class="rh-top">
+        <div class="rh-box">
+          <div style="display:flex;gap:16px;align-items:baseline">
+            <div class="rh-pos" id="rhPos">P1/1</div><div class="rh-lap" id="rhLap">LAP 1 / 3</div>
+          </div>
+          <div class="rh-sector" id="rhSector">SECTOR: START GRID</div>
+          <div class="rh-heat" id="rhHeat">★☆☆☆☆</div>
+          <div class="rh-roster" id="rhRoster"></div>
+        </div>
+        <div class="rh-box" style="padding:8px"><canvas id="rhMap" width="166" height="166"></canvas></div>
+      </div>
+      <button id="raceExitBtn" class="btn secondary" type="button">LEAVE RACE</button>
+      <div id="raceCountdown"></div>
+      <div id="raceToast"></div>
+      <div class="rh-bottom">
+        <div class="rh-box">
+          <div style="display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em"><span>NITRO</span><span id="rhNitroPct">100%</span></div>
+          <div class="rh-nitro"><div id="rhNitro"></div></div>
+          <div class="rh-keys">WASD / Arrows · Space Drift · Shift Nitro · R Reset</div>
+        </div>
+        <div class="rh-box" style="text-align:right">
+          <div class="rh-speed" id="rhSpeed">0</div>
+          <div style="font-size:11px;letter-spacing:.2em;color:#00f0ff">KM/H · <span id="rhDrift">0 DRIFT</span></div>
+        </div>
+      </div>
+      <div id="raceVictory"><div class="v-title" id="raceVictoryTitle">VICTORY</div><div class="v-sub" id="raceVictorySub"></div></div>
+      <div id="raceResults"><div class="card">
+        <h2 id="raceResultTitle">FINISHED!</h2>
+        <ol id="raceResultList"></ol>
+        <button id="raceResultBack" class="btn primary full" type="button">BACK TO ROOM</button>
+      </div></div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script src="cars.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="race.js"></script>
+</body>
+</html>

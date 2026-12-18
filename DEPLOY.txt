@@ -1,0 +1,9 @@
+NFS OVERDRIVE - Vercel + Upstash Redis
+======================================
+1. Replace everything in your GitHub repo (nurancload-cloud/nfs) with the files in this folder
+   (delete the old api.php, data/ and .htaccess). Keep the models/ folder.
+2. Vercel dashboard -> your project -> Storage (or Marketplace) -> add "Upstash Redis" (free plan)
+   -> connect it to the project. This adds KV_REST_API_URL / KV_REST_API_TOKEN automatically.
+3. Redeploy (Deployments -> ... -> Redeploy). Open the site and create an account.
+Optional: add an environment variable SESSION_SECRET (any long random text) for the login cookies.
+Old accounts (data/users.json) are NOT migrated; everyone registers again.
